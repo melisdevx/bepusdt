@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ru-RU">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title">BEpusdt — установка завершена</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.4;
+            background: linear-gradient(135deg, #a8e6cf 0%, #56ab91 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 700px;
+            width: 100%;
+            overflow-wrap: anywhere;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #a8e6cf 0%, #56ab91 100%);
+            color: #123f32;
+            padding: 15px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            margin-bottom: 3px;
+            font-weight: 600;
+        }
+
+        .header p {
+            font-size: 14px;
+        }
+
+        .language {
+            display: block;
+            margin: 0 0 8px auto;
+            padding: 5px 8px;
+            border: 1px solid #d1f2dd;
+            border-radius: 4px;
+            background: white;
+            color: #2d6a4f;
+            font: inherit;
+            font-size: 13px;
+        }
+
+        .content {
+            padding: 18px 22px;
+        }
+
+        .warning-banner {
+            background: #fff4e6;
+            border-left: 3px solid #ff9800;
+            padding: 10px 12px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+
+        .warning-banner strong {
+            color: #933900;
+            font-size: 14px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .warning-banner ul {
+            color: #803600;
+            margin-left: 16px;
+            line-height: 1.4;
+            font-size: 13px;
+        }
+
+        .info-section {
+            background: #f0f9f4;
+            border-radius: 6px;
+            padding: 14px;
+            margin-bottom: 12px;
+            border: 1px solid #d1f2dd;
+        }
+
+        .info-section h3 {
+            color: #2d6a4f;
+            font-size: 15px;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #a8e6cf;
+        }
+
+        .info-item {
+            display: grid;
+            grid-template-columns: 130px minmax(0, 1fr) auto;
+            gap: 6px;
+            align-items: center;
+            padding: 6px 8px;
+            margin-bottom: 6px;
+            background: white;
+            border-radius: 4px;
+            border: 1px solid #d1f2dd;
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-item .label {
+            font-weight: 600;
+            color: #2d6a4f;
+            font-size: 13px;
+        }
+
+        .info-item .value {
+            font-family: 'Courier New', monospace;
+            color: #246047;
+            font-size: 14px;
+            font-weight: bold;
+            user-select: all;
+            overflow-wrap: anywhere;
+        }
+
+        .copy-btn {
+            background: #247456;
+            color: white;
+            border: none;
+            padding: 6px;
+            width: 9em;
+            min-height: 32px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: #1d5d46;
+        }
+
+        .copy-btn.copied {
+            background: #18623e;
+        }
+
+        .tips {
+            background: #e8f8f0;
+            border-left: 3px solid #74c69d;
+            padding: 10px 12px;
+            margin: 12px 0;
+            border-radius: 4px;
+        }
+
+        .tips h4 {
+            color: #2d6a4f;
+            margin-bottom: 5px;
+            font-size: 13px;
+        }
+
+        .tips ul {
+            color: #2d6a4f;
+            margin-left: 16px;
+            line-height: 1.5;
+            font-size: 13px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border: 1px solid transparent;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #216b50;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #18553e;
+            box-shadow: 0 6px 12px rgba(86, 171, 145, 0.3);
+        }
+
+        .btn-secondary {
+            background: #e8f8f0;
+            border-color: #74c69d;
+            color: #18553e;
+        }
+
+        .btn-secondary:hover {
+            background: #d1f2dd;
+        }
+
+        @media (max-width: 600px) {
+            .content { padding: 12px; }
+            .info-section { padding: 10px; }
+            .info-item { grid-template-columns: minmax(0, 1fr) auto; }
+            .info-item .value { grid-column: 1 / -1; }
+            .copy-btn { grid-area: 1 / 2; }
+            .action-buttons .btn { width: 100%; padding-inline: 8px; }
+        }
+
+        @media (max-width: 310px) {
+            .info-item { grid-template-columns: minmax(0, 1fr); }
+            .copy-btn { grid-area: auto; width: 100%; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <select id="language" class="language" aria-label="Язык">
+                <option value="ru-RU" lang="ru">Русский</option>
+                <option value="zh-CN" lang="zh-CN">中文</option>
+                <option value="en-US" lang="en">English</option>
+            </select>
+            <h1 data-i18n="welcome">🎉 Добро пожаловать в BEpusdt!</h1>
+            <p data-i18n="ready">Начальная настройка завершена</p>
+        </div>
+
+        <div class="content">
+            {{ if and .username .password .secure .token }}
+            <div class="warning-banner">
+                <strong data-i18n="warning">⚠️ Данные для входа показываются только один раз</strong>
+                <ul>
+                    <li data-i18n="save">Сохраните логин, пароль, путь к панели и токен API.</li>
+                    <li data-i18n="once">После закрытия или обновления страницы эти данные здесь больше не появятся.</li>
+                    <li data-i18n="manager">Для хранения данных можно использовать менеджер паролей.</li>
+                </ul>
+            </div>
+
+            <div class="info-section">
+                <h3 data-i18n="admin">🔐 Вход в панель управления</h3>
+                <div class="info-item">
+                    <div class="label" data-i18n="username">👤 Логин</div>
+                    <div class="value" id="username">{{ .username }}</div>
+                    <button class="copy-btn" onclick="copyText('username', this)" data-i18n="copy">Копировать</button>
+                </div>
+                <div class="info-item">
+                    <div class="label" data-i18n="password">🔑 Пароль</div>
+                    <div class="value" id="password">{{ .password }}</div>
+                    <button class="copy-btn" onclick="copyText('password', this)" data-i18n="copy">Копировать</button>
+                </div>
+                <div class="info-item">
+                    <div class="label" data-i18n="secure">🛡️ Путь к панели</div>
+                    <div class="value" id="secure">{{ .secure }}</div>
+                    <button class="copy-btn" onclick="copyText('secure', this)" data-i18n="copy">Копировать</button>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3 data-i18n="api">🔌 Подключение к API</h3>
+                <div class="info-item">
+                    <div class="label" data-i18n="token">🎫 Токен API</div>
+                    <div class="value" id="token">{{ .token }}</div>
+                    <button class="copy-btn" onclick="copyText('token', this)" data-i18n="copy">Копировать</button>
+                </div>
+            </div>
+
+            <div class="tips">
+                <h4 data-i18n="tips">💡 Полезные советы</h4>
+                <ul>
+                    <li data-i18n="pathTip">Для следующего входа добавьте сохранённый путь к адресу сервиса.</li>
+                    <li data-i18n="changePassword">После входа смените пароль на вкладке «Безопасность» в основных настройках.</li>
+                    <li data-i18n="changeToken">На вкладке «API» можно сбросить токен и получить новый.</li>
+                    <li data-i18n="private">Никому не передавайте данные для входа и токен API.</li>
+                </ul>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-secondary" onclick="copyAllInfo()" data-i18n="copyAll">📋 Скопировать все данные</button>
+                <button class="btn btn-primary" onclick="confirmAndLogin()" data-i18n="open">🚀 Перейти в панель</button>
+            </div>
+            {{ else }}
+            <div class="warning-banner">
+                <strong data-i18n="unavailable">Данные для входа больше недоступны на этой странице</strong>
+                <ul>
+                    <li data-i18n="findDetails">Проверьте вывод в терминале или журнал контейнера за время первого запуска BEpusdt.</li>
+                    <li data-i18n="findPath">Добавьте путь из строки «安全入口» к адресу сервиса, чтобы открыть панель.</li>
+                    <li data-i18n="reset">Если вы потеряли пароль, выполните bepusdt reset с теми же параметрами базы данных, что и при запуске. Команда изменит логин, пароль и путь к панели.</li>
+                </ul>
+            </div>
+            {{ end }}
+        </div>
+    </div>
+
+    <script>
+        const messages = {
+            'ru-RU': {
+                language: 'Язык',
+                copied: '✓ Скопировано',
+                allCopied: '✓ Все данные скопированы в буфер обмена.',
+                copyFailed: 'Не удалось скопировать данные. Скопируйте их вручную.',
+                confirm: 'Вы сохранили логин, пароль, путь к панели и токен API?\n\nПосле перехода в панель управления эта страница больше не откроется.',
+                leave: 'Проверьте, что вы сохранили все данные, прежде чем уйти со страницы.'
+            },
+            'zh-CN': {
+                title: "BEpusdt - 安装完成",
+                welcome: "🎉 欢迎使用 BEpusdt",
+                ready: "首次运行检测，初始配置完成",
+                warning: "⚠️ 重要提示：当前页面仅展示一次！",
+                save: "请立即将所有信息保存到安全位置",
+                once: "关闭此页面后将无法再次查看",
+                manager: "建议截图或复制到密码管理器中保存",
+                admin: "🔐 后台登录信息",
+                username: "👤 登录账号：",
+                password: "🔑 登录密码：",
+                secure: "🛡️ 安全入口：",
+                api: "🔌 API 对接信息",
+                token: "🎫 对接令牌：",
+                copy: "复制",
+                tips: "💡 温馨提示",
+                pathTip: "再次登录时，请在服务地址后加上安全入口路径。",
+                unavailable: "此页面已无法显示登录信息",
+                findDetails: "请查看 BEpusdt 首次启动时的终端输出或容器日志。",
+                findPath: "请在服务地址后加上“安全入口”一行中的路径，即可打开管理后台。",
+                reset: "如果忘记密码，请使用与启动时相同的数据库参数执行 bepusdt reset 命令，重置登录账号、密码和安全入口。",
+                changeToken: "API 令牌可在网页后台进行修改",
+                changePassword: "建议定期更换密码以确保账户安全",
+                private: "请勿将登录信息分享给他人",
+                copyAll: "📋 复制全部信息",
+                open: "🚀 进入后台管理",
+                language: '语言',
+                copied: '✓ 已复制',
+                allCopied: '✓ 所有信息已复制到剪贴板！',
+                copyFailed: '复制失败，请手动复制',
+                confirm: '⚠️ 重要提醒\n\n在跳转到后台之前，请确认您已经：\n\n✓ 保存了登录账号和密码\n✓ 记录了安全入口地址\n✓ 保存了 API 对接令牌\n\n关闭此页面后将无法再次查看这些信息！\n\n确认已保存所有信息？',
+                leave: '您确定要离开吗？请确保已保存所有重要信息！'
+            },
+            'en-US': {
+                title: "BEpusdt — installation complete",
+                welcome: "🎉 Welcome to BEpusdt!",
+                ready: "Initial setup is complete",
+                warning: "⚠️ This page appears only once!",
+                save: "Save all the details in a safe place.",
+                once: "You won’t see them again after you close or refresh this page.",
+                manager: "We recommend using a password manager.",
+                admin: "🔐 Admin sign-in details",
+                username: "👤 Username",
+                password: "🔑 Password",
+                secure: "🛡️ Sign-in path",
+                api: "🔌 API integration",
+                token: "🎫 API token",
+                copy: "Copy",
+                tips: "💡 Tips",
+                pathTip: "To sign in again, add the sign-in path to your service URL.",
+                unavailable: "Sign-in details are no longer available on this page",
+                findDetails: "Check the terminal output or container logs from the first time you started BEpusdt.",
+                findPath: "Add the path marked “安全入口” to your service URL to open the admin panel.",
+                reset: "If you lost your password, running bepusdt reset with your database settings will replace the username, password and sign-in path.",
+                changeToken: "You can change the API token in the admin panel.",
+                changePassword: "Change your password regularly.",
+                private: "Keep your sign-in details private.",
+                copyAll: "📋 Copy all details",
+                open: "🚀 Open admin panel",
+                language: 'Language',
+                copied: '✓ Copied',
+                allCopied: '✓ All details copied to the clipboard.',
+                copyFailed: 'Copy failed. Please copy the details manually.',
+                confirm: 'Have you saved your username, password, sign-in path and API token?\n\nYou won’t be able to open this page again after you go to the admin panel.',
+                leave: 'Before you leave, make sure you have saved all the details.'
+            }
+        };
+
+        const language = document.getElementById('language');
+        const labels = document.querySelectorAll('[data-i18n]');
+        // Russian labels are also available before the script runs.
+        labels.forEach(el => { messages['ru-RU'][el.dataset.i18n] = el.textContent; });
+
+        function t(key) {
+            return messages[language.value][key];
+        }
+
+        function setLanguage(code) {
+            if (!Object.prototype.hasOwnProperty.call(messages, code)) return;
+            language.value = code;
+            document.documentElement.lang = code;
+            language.setAttribute('aria-label', t('language'));
+            labels.forEach(el => {
+                el.textContent = t(el.dataset.i18n);
+                el.classList.remove('copied');
+            });
+        }
+
+        try {
+            setLanguage(JSON.parse(localStorage.getItem('theme-config') || '{}').language);
+        } catch (e) { /* Use the default language if storage is unavailable. */ }
+
+        language.addEventListener('change', () => {
+            setLanguage(language.value);
+            try {
+                const theme = JSON.parse(localStorage.getItem('theme-config') || '{}');
+                theme.language = language.value;
+                localStorage.setItem('theme-config', JSON.stringify(theme));
+            } catch (e) { /* The selection still applies on this page. */ }
+        });
+
+        function copyText(elementId, button) {
+            const element = document.getElementById(elementId);
+            const text = element.textContent;
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    button.textContent = t('copied');
+                    button.classList.add('copied');
+
+                    setTimeout(() => {
+                        button.textContent = t('copy');
+                        button.classList.remove('copied');
+                    }, 2000);
+                }).catch(err => {
+                    console.error(t('copyFailed'), err);
+                    alert(t('copyFailed'));
+                });
+            } else {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-999999px';
+                textArea.style.top = '-999999px';
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                try {
+                    if (!document.execCommand('copy')) throw new Error(t('copyFailed'));
+                    button.textContent = t('copied');
+                    button.classList.add('copied');
+
+                    setTimeout(() => {
+                        button.textContent = t('copy');
+                        button.classList.remove('copied');
+                    }, 2000);
+                } catch (err) {
+                    console.error(t('copyFailed'), err);
+                    alert(t('copyFailed'));
+                }
+                document.body.removeChild(textArea);
+            }
+        }
+
+        function copyAllInfo() {
+            const username = document.getElementById('username').textContent;
+            const password = document.getElementById('password').textContent;
+            const secure = document.getElementById('secure').textContent;
+            const token = document.getElementById('token').textContent;
+
+            const allInfo = `
+═══════════════════════════════════════════
+    ${t('title')}
+═══════════════════════════════════════════
+
+${t('admin')}
+${t('username')}  ${username}
+${t('password')}  ${password}
+${t('secure')}  ${secure}
+
+${t('api')}
+${t('token')}  ${token}
+
+⚠️ ${t('save')}
+═══════════════════════════════════════════
+            `.trim();
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(allInfo).then(() => {
+                    alert(t('allCopied'));
+                }).catch(err => {
+                    console.error(t('copyFailed'), err);
+                    alert(t('copyFailed'));
+                });
+            } else {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = allInfo;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-999999px';
+                textArea.style.top = '-999999px';
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                try {
+                    if (!document.execCommand('copy')) throw new Error(t('copyFailed'));
+                    alert(t('allCopied'));
+                } catch (err) {
+                    console.error(t('copyFailed'), err);
+                    alert(t('copyFailed'));
+                }
+                document.body.removeChild(textArea);
+            }
+        }
+
+        function confirmAndLogin() {
+            const confirmMsg = t('confirm');
+
+            if (confirm(confirmMsg)) {
+                const secure = document.getElementById('secure').textContent;
+                window.removeEventListener('beforeunload', confirmLeave);
+                window.location.href = secure;
+            }
+        }
+
+        function confirmLeave(e) {
+            e.preventDefault();
+            e.returnValue = t('leave');
+        }
+
+        if (document.getElementById('secure')) window.addEventListener('beforeunload', confirmLeave);
+    </script>
+</body>
+
+</html>

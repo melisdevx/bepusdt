@@ -1,0 +1,36 @@
+.page-404 {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: safe center;
+  min-height: 0;
+  height: 100vh;
+  height: 100dvh;
+  padding: $padding;
+  overflow: auto;
+  .illustration {
+    width: min(500px, 48vw, 85vh);
+    aspect-ratio: 1;
+    flex: none;
+  }
+  .prompt {
+    max-width: 300px;
+  }
+  .title {
+    font-size: clamp(48px, 12vw, 80px);
+    line-height: 1.2;
+    color: $color-text-1;
+  }
+  .text {
+    margin-bottom: $padding;
+    font-size: $font-size-body-3;
+    color: $color-text-2;
+  }
+  @media (max-width: 600px) and (orientation: portrait) {
+    flex-direction: column;
+    text-align: center;
+    .illustration {
+      width: min(72vw, 42vh);
+    }
+  }
+}

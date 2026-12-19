@@ -1,0 +1,147 @@
+/* global style scss */
+@use "@/style/var/index" as *;
+
+// ============非铺满main窗口============
+// 整体main窗口容器-有内边距
+.snow-page {
+  box-sizing: border-box;
+  flex: 1;
+  padding: $padding;
+  overflow-y: auto;
+  background: $color-fill-1;
+}
+
+// 内部main窗口容器-有内边距
+.snow-inner {
+  padding: $padding;
+  background: $color-bg-1;
+}
+
+// ==============铺满main窗口==================
+// 铺满main窗口-有内边距
+.snow-fill {
+  height: 100%;
+  padding: $padding;
+  overflow: hidden;
+  background: $color-fill-1;
+}
+.snow-fill-inner {
+  box-sizing: border-box;
+  height: 100%;
+  padding: $padding;
+  overflow: hidden;
+  background: $color-bg-1;
+}
+
+// 铺满main窗口-无内边距
+.snow-fill-pure {
+  height: 100%;
+  overflow: hidden;
+  background: $color-fill-1;
+}
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Keep long translated messages and dialog titles inside the viewport.
+.arco-modal-wrapper .arco-modal:not(.arco-modal-fullscreen) {
+  box-sizing: border-box;
+  max-width: 95vw;
+  overflow-wrap: anywhere;
+  .arco-modal-header {
+    height: auto;
+    min-height: 48px;
+    gap: 16px;
+  }
+  &.arco-modal-simple .arco-modal-header {
+    min-height: 0;
+  }
+  .arco-modal-close-btn {
+    margin-left: 0;
+    flex: none;
+  }
+}
+.arco-notification-list .arco-notification {
+  max-width: calc(100vw - 40px);
+  overflow-wrap: anywhere;
+}
+.arco-message-list .arco-message {
+  max-width: 95vw;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 680px) {
+  .arco-modal-wrapper .arco-modal-simple {
+    padding: 20px 16px;
+  }
+  .arco-table-pagination .arco-pagination {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    row-gap: 8px;
+    .arco-pagination-total {
+      height: auto;
+    }
+    .arco-pagination-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      order: 1;
+      width: 100%;
+    }
+    .arco-pagination-item {
+      margin: 0;
+      min-width: 24px;
+      padding: 0 4px;
+    }
+  }
+}
+
+// Keep both calendars and the action buttons reachable on short screens.
+.arco-picker.date-range-input {
+  width: 100%;
+}
+
+.date-range-panel .arco-picker-range-wrapper {
+  max-height: calc(100vh - 96px);
+  max-height: calc(100dvh - 96px);
+  overflow-y: auto;
+}
+
+@media (max-width: 550px), (max-height: 880px) {
+  .date-range-panel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@media (max-width: 550px) {
+  .date-range-panel .arco-picker-range-wrapper {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 460px) {
+  .arco-picker.date-range-input {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 4px;
+    height: auto;
+
+    .arco-picker-separator {
+      display: none;
+    }
+
+    .arco-picker-suffix {
+      grid-row: 1 / 3;
+      grid-column: 2;
+    }
+  }
+}
